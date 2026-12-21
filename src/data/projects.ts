@@ -378,7 +378,7 @@ export const PROJECTS: ProjectRecord[] = [
     links: [
       {
         label: 'GitHub Repository',
-        url: 'https://github.com/saif2bd/Machine-Learning',
+        url: 'https://github.com/saif2bd/K-Means-Clustering',
         note: 'Learning repository',
       },
     ],
@@ -442,13 +442,8 @@ export const PROJECTS: ProjectRecord[] = [
     stack: ['Requirements Engineering', 'Documentation', 'GitHub'],
     outcomes: ['Archived requirements engineering deliverable.'],
     limitations: ['Documentation only; not a completed or deployed web application.'],
-    links: [
-      {
-        label: 'GitHub Repository',
-        url: 'https://github.com/saif2bd/FoodOrder-System-Requirements',
-        note: 'Requirements repository',
-      },
-    ],
+    links: [],
+    unavailableLinkNote: 'The documents are not public.',
   },
   // Planned Future Projects
   {
