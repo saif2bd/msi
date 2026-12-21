@@ -44,7 +44,7 @@ export function PortraitPlaceholder() {
         </svg>
 
         <div className="relative flex items-center justify-between text-[12px] text-[var(--ink-muted)]">
-          <span>Portrait placeholder</span>
+          <span>Portfolio</span>
           <span className="font-mono-tech">Alor Setar, MY</span>
         </div>
 
@@ -63,12 +63,12 @@ export function PortraitPlaceholder() {
         </div>
 
         <div className="relative pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-[12px] text-[var(--ink-muted)]">
-          <span>Replace with portrait photograph</span>
+          <span>Available March 2027</span>
           <span className="tabular-nums text-[var(--ink-secondary)]">CGPA 3.92 / 4.00</span>
         </div>
       </div>
       <figcaption className="sr-only">
-        Typographic monogram placeholder for Mohammad Saiful Islam until a portrait photograph is provided.
+        Monogram of Mohammad Saiful Islam.
       </figcaption>
     </figure>
   );

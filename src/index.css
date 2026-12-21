@@ -189,9 +189,19 @@
     border-color: #d1d5db !important;
   }
 
-  .cv-section {
+  /* Let long sections flow across pages, but keep each entry and heading intact. */
+  .cv-section h2 {
+    break-after: avoid;
+  }
+
+  .cv-section > div > div,
+  .cv-section li,
+  .cv-section p {
     break-inside: avoid;
-    page-break-inside: avoid;
+  }
+
+  .cv-sheet > * + * {
+    margin-top: 16pt !important;
   }
 
   a {

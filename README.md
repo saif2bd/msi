@@ -29,7 +29,9 @@ npm run preview
    - For a repository named `MyPortfolio`: `https://<username>.github.io/MyPortfolio/`
    - For a repository named `<username>.github.io`: `https://<username>.github.io/`
 
-## Notes
 
-- Replace the `MSI` portrait placeholder and illustrative project previews with approved photographs/screenshots before publishing as your final CV site.
-- Review the printable CV view (`/#/cv`) before sharing externally.
+
+## Repository notes
+
+- `archive/` holds the original design prompt and early drafts. It is not published with the site.
+- `public/og-image.png` is the preview shown when the link is shared.

@@ -51,11 +51,6 @@ export function CVPage({ navigate }: CVPageProps) {
         </button>
       </div>
 
-      <p className="no-print mb-6 p-4 rounded-md bg-[var(--surface-tint)] border border-[var(--border)] text-[13px] text-[var(--ink-secondary)] max-w-4xl">
-        <strong className="text-[var(--ink)]">Review note: </strong>
-        {PROFILE.cvNotice}
-      </p>
-
       {/* Printable CV Sheet */}
       <div className="cv-sheet max-w-4xl bg-[var(--surface)] border border-[var(--border)] rounded-lg p-7 sm:p-11 space-y-8">
         {/* Header */}
@@ -151,7 +146,7 @@ export function CVPage({ navigate }: CVPageProps) {
           </div>
         </section>
 
-        {/* Selected Projects (Real & Ongoing Only — excludes Demo and Planned) */}
+        {/* Selected Projects (Real & Ongoing Only — excludes planned builds) */}
         <section className="cv-section">
           <h2 className="text-[13px] font-bold tracking-[0.06em] uppercase text-[var(--ink)] border-b border-[var(--border)] pb-1.5 mb-3">
             Selected Projects (Documented & Ongoing)

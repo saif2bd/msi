@@ -17,7 +17,6 @@ export function ProjectVisual({
 
   const getBadgeText = () => {
     if (kind === 'rag' || kind === 'defect') return 'Blueprint preview';
-    if (kind === 'demo-agent' || kind === 'demo-retail') return 'Demo preview · fictional';
     if (kind === 'irrigation' || kind === 'knn') return 'Conceptual diagram';
     if (kind === 'moodle' || kind === 'foodorder') return 'Document cover illustration';
     return 'Illustrative preview';
@@ -30,7 +29,7 @@ export function ProjectVisual({
     if (kind === 'padishield' || kind === 'irrigation') {
       return 'bg-[#eef3fb] dark:bg-[#142038] border-[#cdd9ee] dark:border-[#283c63]';
     }
-    if (kind === 'rag' || kind === 'defect' || kind === 'demo-agent' || kind === 'demo-retail') {
+    if (kind === 'rag' || kind === 'defect') {
       return 'bg-[#f8f2e6] dark:bg-[#292014] border-[#e5d4b6] dark:border-[#4b3a22]';
     }
     return 'bg-[#eff2f7] dark:bg-[#171f2e] border-[#d3dae6] dark:border-[#2b374d]';
@@ -245,7 +244,7 @@ function VisualScene({ kind }: { kind: ProjectVisualKind }) {
           {/* Relationship lines */}
           <path d="M 142 108 L 178 108" stroke="var(--accent-primary)" strokeWidth="1.4" />
           <path d="M 278 108 L 306 108" stroke="var(--accent-primary)" strokeWidth="1.4" />
-          <path d="M 228 148 L 228 168 L 274 168" stroke="var(--accent-teal)" strokeWidth="1.2" strokeDasharray="3 2" />
+          <path d="M 228 148 L 228 168 L 274 168" fill="none" stroke="var(--accent-teal)" strokeWidth="1.2" strokeDasharray="3 2" />
           {/* Table 1 */}
           <g transform="translate(24, 68)">
             <rect width="118" height="80" rx="4" fill="var(--bg)" stroke="var(--border-strong)" strokeWidth="1" />
@@ -395,25 +394,15 @@ function VisualScene({ kind }: { kind: ProjectVisualKind }) {
 
     case 'rag':
     case 'defect':
-    case 'demo-agent':
-    case 'demo-retail':
     default: {
       const title =
         kind === 'rag'
           ? 'Planned: RAG + Tool Calling Architecture'
-          : kind === 'defect'
-            ? 'Planned: Visual Defect Detection Pipeline'
-            : kind === 'demo-agent'
-              ? 'Demo Project: Agentic Research Workflow'
-              : 'Demo Project: Retail Analytics Layout';
+          : 'Planned: Visual Defect Detection Pipeline';
       const nodes =
         kind === 'rag'
           ? ['Documents', 'FAISS Index', 'LLM + Tools', 'FastAPI']
-          : kind === 'defect'
-            ? ['Images', 'OpenCV / PyTorch', 'Evaluation', 'Docker API']
-            : kind === 'demo-agent'
-              ? ['Query', 'Planner', 'Evidence', 'Summary']
-              : ['Orders', 'Cohorts', 'Basket Mix', 'Summary'];
+          : ['Images', 'OpenCV / PyTorch', 'Evaluation', 'Docker API'];
 
       return (
         <svg viewBox="0 0 420 230" className="w-full h-full" role="img" aria-label={title}>
@@ -430,9 +419,7 @@ function VisualScene({ kind }: { kind: ProjectVisualKind }) {
           />
           <text x="24" y="42" fontSize="10" fontWeight="600" fill="var(--ink)">{title}</text>
           <text x="24" y="56" fontSize="8" fill="var(--accent-amber)">
-            {kind.startsWith('demo')
-              ? 'Fictional UI placeholder — not real work or accomplishments'
-              : 'Scheduled roadmap blueprint — not yet implemented'}
+            Scheduled for early 2027, not yet built
           </text>
           {nodes.map((node, i) => {
             const x = 24 + i * 96;
@@ -448,11 +435,6 @@ function VisualScene({ kind }: { kind: ProjectVisualKind }) {
               </g>
             );
           })}
-          <text x="24" y="188" fontSize="8" fill="var(--ink-muted)">
-            {kind.startsWith('demo')
-              ? 'Excluded from verified project counts and printable CV.'
-              : 'No fabricated metrics, benchmarks, or repository links are attached.'}
-          </text>
         </svg>
       );
     }

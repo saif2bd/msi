@@ -57,6 +57,4 @@ export const PROFILE = {
       detail: 'As of October 2026 · Sem GPA 4.00',
     },
   ],
-  cvNotice:
-    'This in-app curriculum vitae is compiled directly from documented profile records for prototype evaluation. Please review all contact details, repository links, and ongoing items before circulating an exported PDF externally.',
 } as const;

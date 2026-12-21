@@ -9,7 +9,6 @@ const STATUS_STYLE: Record<CombinedStatus, string> = {
   presented: 'text-[var(--accent-primary)]',
   ongoing: 'text-[var(--accent-primary)]',
   planned: 'text-[var(--accent-amber)]',
-  demo: 'text-[var(--accent-amber)]',
 };
 
 interface StatusTextProps {

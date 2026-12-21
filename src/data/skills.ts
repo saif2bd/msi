@@ -116,10 +116,10 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     id: 'planned-stack',
-    title: 'Planned / Learning Stack (Verify Before Release)',
+    title: 'Learning Stack',
     basis: 'Planned / learning',
     accent: 'amber',
-    summary: 'Libraries and deployment tooling identified for ongoing study and planned Q1 2027 projects—grouped explicitly as learning targets rather than verified mastery.',
+    summary: 'Libraries and deployment tools I am studying for my planned early 2027 projects.',
     items: [
       'NumPy',
       'pandas',

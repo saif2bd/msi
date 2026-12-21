@@ -46,6 +46,11 @@ export function Layout({ currentPath, navigate, theme, toggleTheme, children }: 
     <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--ink)]">
       <a
         href="#main-content"
+        onClick={(e) => {
+          // The hash is used for routing, so move focus instead of following the link.
+          e.preventDefault();
+          document.getElementById('main-content')?.focus();
+        }}
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-md focus:bg-[var(--accent-primary)] focus:text-white focus:text-sm focus:font-semibold"
       >
         Skip to main content
@@ -192,7 +197,7 @@ export function Layout({ currentPath, navigate, theme, toggleTheme, children }: 
         )}
       </header>
 
-      <main id="main-content" className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
         {children}
       </main>
 
@@ -268,7 +273,7 @@ export function Layout({ currentPath, navigate, theme, toggleTheme, children }: 
 
           <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[13px] text-[var(--ink-muted)]">
             <p>
-              © {new Date().getFullYear()} {PROFILE.fullName}. Frontend portfolio prototype with clearly labeled illustrative previews.
+              © {new Date().getFullYear()} {PROFILE.fullName}.
             </p>
             <button
               type="button"

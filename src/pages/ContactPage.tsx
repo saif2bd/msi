@@ -21,6 +21,13 @@ interface FormErrors {
   message?: string;
 }
 
+// The site has no backend, so the form hands the message to the visitor's email app.
+function mailtoFor(values: FormState): string {
+  const subject = values.subject.trim() || 'Portfolio inquiry';
+  const body = `${values.message.trim()}\n\n${values.name.trim()}\n${values.email.trim()}`;
+  return `mailto:${PROFILE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 export function ContactPage({ navigate }: ContactPageProps) {
   const [form, setForm] = useState<FormState>({
     name: '',
@@ -56,6 +63,7 @@ export function ContactPage({ navigate }: ContactPageProps) {
       return;
     }
     setSubmitted({ ...form });
+    window.location.href = mailtoFor(form);
   };
 
   const handleReset = () => {
@@ -130,7 +138,7 @@ export function ContactPage({ navigate }: ContactPageProps) {
             <div className="pt-4 border-t border-[var(--border)]">
               <h2 className="text-[12.5px] font-semibold text-[var(--ink-muted)]">Curriculum Vitae</h2>
               <p className="mt-1 text-[13.5px] text-[var(--ink-secondary)]">
-                View a clean, recruiter-ready CV compiled from verified profile records, with a working Print / Save as PDF action.
+                View my CV online, then print it or save it as a PDF.
               </p>
               <a
                 href={hrefFor('/cv')}
@@ -149,18 +157,18 @@ export function ContactPage({ navigate }: ContactPageProps) {
           <div className="p-5 rounded-lg bg-[var(--surface-tint)] border border-[var(--border)] text-[13.5px] text-[var(--ink-secondary)] space-y-1.5">
             <p className="font-semibold text-[var(--ink)]">Privacy note</p>
             <p>
-              Personal identifiers such as phone number, student ID, and residential address are intentionally omitted from this public portfolio prototype.
+              Personal identifiers such as phone number, student ID, and residential address are intentionally omitted from this site.
             </p>
           </div>
         </div>
 
-        {/* Demo Inquiry Form Column */}
+        {/* Inquiry Form Column */}
         <div className="lg:col-span-7">
           <div className="p-6 sm:p-8 rounded-lg bg-[var(--surface)] border border-[var(--border)]">
             <div className="pb-5 border-b border-[var(--border)]">
-              <h2 className="font-display text-2xl text-[var(--ink)]">Send an inquiry (prototype form)</h2>
-              <p className="mt-1.5 text-[13.5px] text-[var(--accent-amber)] font-medium">
-                Frontend demonstration only — submitting validates your input locally and does not send an email or store data. Please use the direct email link for real messages.
+              <h2 className="font-display text-2xl text-[var(--ink)]">Send an inquiry</h2>
+              <p className="mt-1.5 text-[13.5px] text-[var(--ink-secondary)]">
+                This opens your email app with the message filled in, ready for you to send. Nothing is stored on this site.
               </p>
             </div>
 
@@ -170,11 +178,11 @@ export function ContactPage({ navigate }: ContactPageProps) {
                   <div className="flex items-start gap-3">
                     <CheckCircle2 className="w-5 h-5 text-[var(--accent-teal)] shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
-                      <h3 className="text-[16px] font-semibold">Demo confirmation — form validated</h3>
+                      <h3 className="text-[16px] font-semibold">Your email is ready to send</h3>
                       <p className="mt-1 text-[14px] text-[var(--ink-secondary)]">
-                        Thank you, {submitted.name}. No message was transmitted because this portfolio runs without a backend. To reach Saiful directly, send your message to{' '}
+                        Thank you, {submitted.name}. Press send in your email app to finish. If it did not open, write to{' '}
                         <a
-                          href={`mailto:${PROFILE.email}?subject=${encodeURIComponent(submitted.subject || 'Portfolio Inquiry')}&body=${encodeURIComponent(submitted.message)}`}
+                          href={mailtoFor(submitted)}
                           className="font-semibold text-[var(--accent-primary)] underline"
                         >
                           {PROFILE.email}
@@ -189,7 +197,7 @@ export function ContactPage({ navigate }: ContactPageProps) {
                   onClick={handleReset}
                   className="px-4 py-2 rounded-md border border-[var(--border-strong)] bg-[var(--bg)] text-[13.5px] font-semibold text-[var(--ink)] hover:bg-[var(--surface-muted)] cursor-pointer"
                 >
-                  Write another demo message
+                  Write another message
                 </button>
               </div>
             ) : (
@@ -297,7 +305,7 @@ export function ContactPage({ navigate }: ContactPageProps) {
                     type="submit"
                     className="px-5 py-2.5 rounded-md bg-[var(--accent-primary)] text-white dark:text-[#0b1220] text-[14px] font-semibold hover:bg-[var(--accent-primary-hover)] transition-colors cursor-pointer whitespace-nowrap"
                   >
-                    Validate demo inquiry
+                    Open in email app
                   </button>
                   <span className="text-[12.5px] text-[var(--ink-muted)]">
                     Fields marked * are required

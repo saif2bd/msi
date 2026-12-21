@@ -78,7 +78,6 @@ export const RESEARCH_ITEMS: ResearchRecord[] = [
       'The unweighted baseline achieved a mean foreground Dice score of 0.7479.',
       'Primary paired differences among imbalance strategies were not statistically significant.',
       'Numerical results should not be interpreted as clinical diagnostic performance.',
-      'Journal ranking (Q1, 2025 JCR) is presented strictly as documented in the candidate’s CV for that year.',
     ],
     topics: ['Medical AI', 'Semantic Segmentation', 'Class Imbalance', 'Leakage-Safe Evaluation'],
   },
@@ -114,7 +113,6 @@ export const RESEARCH_ITEMS: ResearchRecord[] = [
     ],
     findingsAndLimitations: [
       'Focused on multimodal robustness and interpretability under domain shift.',
-      'No unverified accuracy figures or individual model-ownership claims are asserted in this portfolio.',
     ],
     topics: ['Multimodal Learning', 'Explainable AI', 'Domain-Shift Robustness', 'Audio Classification'],
   },
@@ -147,7 +145,7 @@ export const RESEARCH_ITEMS: ResearchRecord[] = [
     ],
     findingsAndLimitations: [
       'Awarded Second Prize — Best Paper & Presenter Award (Academic Category), announced 15 October 2026.',
-      'Conference presentation only; no journal publication status, extra evaluation metrics, or DOI is claimed.',
+      'Presented at a conference; not a journal publication.',
     ],
     topics: ['Trustworthy AI', 'Leakage-Safe Evaluation', 'Human-in-the-Loop', 'Social Finance'],
     awardNote: 'Second Prize — Best Paper & Presenter Award (Academic Category), ISBCE 2026',
@@ -181,7 +179,7 @@ export const RESEARCH_ITEMS: ResearchRecord[] = [
     ],
     findingsAndLimitations: [
       'Simulation-only design — not field-measured effectiveness or completed results.',
-      'No public PDF download is provided prior to completion and owner approval.',
+      'The manuscript is not public yet.',
     ],
     topics: ['Uncertainty and Calibration', 'Time-Series Forecasting', 'IoT Systems', 'Agritech'],
     relatedProjectSlug: 'paddy-irrigation-decision-support',

@@ -23,14 +23,12 @@ const STATUS_OPTIONS: Array<{ value: StatusFilter; label: string }> = [
   { value: 'documented', label: 'Documented' },
   { value: 'ongoing', label: 'Ongoing' },
   { value: 'planned', label: 'Planned' },
-  { value: 'demo', label: 'Demo Project' },
 ];
 
 const STATUS_ORDER: Record<ProjectStatus, number> = {
   documented: 0,
   ongoing: 1,
   planned: 2,
-  demo: 3,
 };
 
 export function ProjectsPage({ navigate }: ProjectsPageProps) {
@@ -65,7 +63,7 @@ export function ProjectsPage({ navigate }: ProjectsPageProps) {
         .toLowerCase();
       return haystack.includes(q);
     }).sort((a, b) => {
-      // Actual/ongoing first, featured before archive, planned/demo last
+      // Actual/ongoing first, featured before archive, planned last
       const statusDiff = STATUS_ORDER[a.status] - STATUS_ORDER[b.status];
       if (statusDiff !== 0) return statusDiff;
       if (a.featured && !b.featured) return -1;
@@ -89,7 +87,7 @@ export function ProjectsPage({ navigate }: ProjectsPageProps) {
           Projects
         </h1>
         <p className="mt-3 text-[15.5px] text-[var(--ink-secondary)] leading-relaxed">
-          {REAL_PROJECT_COUNT} documented and ongoing real projects/repositories are listed first, followed by clearly labeled planned builds and two fictional Demo Projects used solely to test filtering and detail views.
+          {REAL_PROJECT_COUNT} completed and ongoing projects, followed by the builds I have planned for early 2027.
         </p>
       </div>
 
@@ -193,7 +191,7 @@ export function ProjectsPage({ navigate }: ProjectsPageProps) {
           {selectedCategory !== 'All' ? ` in ${selectedCategory}` : ''}
         </p>
         <p className="text-[12.5px]">
-          Demo Projects and Planned items are excluded from real achievement counts ({REAL_PROJECT_COUNT} real/ongoing).
+          {REAL_PROJECT_COUNT} completed or ongoing, {PROJECTS.length - REAL_PROJECT_COUNT} planned
         </p>
       </div>
 
@@ -219,7 +217,7 @@ export function ProjectsPage({ navigate }: ProjectsPageProps) {
             <article
               key={project.id}
               className={`flex flex-col p-5 rounded-lg bg-[var(--surface)] border transition-colors hover:border-[var(--border-strong)] ${
-                project.status === 'demo' || project.status === 'planned'
+                project.status === 'planned'
                   ? 'border-dashed border-[var(--border-strong)]'
                   : 'border-[var(--border)]'
               }`}
@@ -251,7 +249,7 @@ export function ProjectsPage({ navigate }: ProjectsPageProps) {
                   }}
                   className="hover:text-[var(--accent-primary)] transition-colors"
                 >
-                  {project.status === 'demo' ? project.title : project.shortTitle}
+                  {project.shortTitle}
                 </a>
               </h2>
 

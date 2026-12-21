@@ -11,7 +11,7 @@ interface ProjectDetailPageProps {
 
 export function ProjectDetailPage({ project, navigate }: ProjectDetailPageProps) {
   const related = PROJECTS.filter(
-    (p) => p.slug !== project.slug && p.category === project.category && p.status !== 'demo',
+    (p) => p.slug !== project.slug && p.category === project.category,
   ).slice(0, 2);
 
   return (
@@ -28,14 +28,12 @@ export function ProjectDetailPage({ project, navigate }: ProjectDetailPageProps)
         <span>Back to projects</span>
       </a>
 
-      {(project.status === 'demo' || project.status === 'planned') && (
+      {project.status === 'planned' && (
         <div className="mt-6 p-4 rounded-md border border-[var(--accent-amber)] bg-[var(--accent-amber-soft)] text-[14px] text-[var(--ink)]">
           <span className="font-semibold text-[var(--accent-amber)]">
-            {project.status === 'demo' ? 'Prototype Notice — Demo Project: ' : 'Roadmap Notice — Planned Project: '}
+            Planned project:{' '}
           </span>
-          {project.status === 'demo'
-            ? 'This is a fictional placeholder record included solely for testing filtering and detail layouts. It does not represent real work or accomplishments.'
-            : 'This entry describes a planned future build. No implementation, benchmark results, or live deployment exists yet.'}
+          this describes a future build. There is no code, result or live demo yet.
         </div>
       )}
 

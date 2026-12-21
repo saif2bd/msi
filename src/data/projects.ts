@@ -1,4 +1,4 @@
-export type ProjectStatus = 'documented' | 'ongoing' | 'planned' | 'demo';
+export type ProjectStatus = 'documented' | 'ongoing' | 'planned';
 
 export type ProjectCategory =
   | 'AI / Generative AI'
@@ -18,9 +18,7 @@ export type ProjectVisualKind =
   | 'moodle'
   | 'foodorder'
   | 'rag'
-  | 'defect'
-  | 'demo-agent'
-  | 'demo-retail';
+  | 'defect';
 
 export interface ProjectLink {
   label: string;
@@ -110,7 +108,7 @@ export const PROJECTS: ProjectRecord[] = [
     ],
     limitations: [
       'Does not estimate personal exposure or establish causal health findings.',
-      'Public live demo URL is not currently confirmed; preview shown here is an illustrative layout composition.',
+      'No public live demo yet; the preview shown here is an illustration.',
     ],
     links: [
       {
@@ -159,10 +157,10 @@ export const PROJECTS: ProjectRecord[] = [
     ],
     limitations: [
       'All six planned levels are not yet completed; final user testing and deployment remain pending.',
-      'Repository and live demo links have not been supplied publicly yet.',
+      'The repository and live demo are not public yet.',
     ],
     links: [],
-    unavailableLinkNote: 'Repository and live demo URL not yet supplied publicly.',
+    unavailableLinkNote: 'Repository and live demo are not public yet.',
   },
   {
     id: 'P3',
@@ -209,7 +207,7 @@ export const PROJECTS: ProjectRecord[] = [
       {
         label: 'Project Prototype',
         url: 'https://padishieldai.vercel.app/',
-        note: 'Team prototype (external link not verified in build runtime)',
+        note: 'Team prototype',
       },
     ],
   },
@@ -342,10 +340,10 @@ export const PROJECTS: ProjectRecord[] = [
     ],
     limitations: [
       'Simulation-only study design—not field-measured agricultural effectiveness or completed empirical results.',
-      'No unpublished manuscript PDF is distributed publicly prior to owner review and release.',
+      'The manuscript is not public yet.',
     ],
     links: [],
-    unavailableLinkNote: 'Unpublished manuscript — linked internally to the Research section.',
+    unavailableLinkNote: 'Unpublished manuscript. See the Research section for details.',
     relatedResearchSlug: 'paddy-irrigation-decision-support',
   },
   // Archive / Learning Repositories
@@ -397,7 +395,7 @@ export const PROJECTS: ProjectRecord[] = [
     categoryLine: 'Archive · Requirements Engineering',
     timeframe: 'Academic coursework',
     roleLabel: 'Academic Documentation',
-    teamContext: 'Scope and individual contributions to be confirmed before final release',
+    teamContext: 'Academic coursework',
     accentTone: 'navy',
     visualKind: 'moodle',
     visualCaption: 'Illustrative requirements documentation cover',
@@ -409,17 +407,12 @@ export const PROJECTS: ProjectRecord[] = [
     approach: [
       'Organized academic requirement specifications, workflow descriptions, and documentation artifacts.',
     ],
-    personalContribution: ['Individual contribution scope to be confirmed prior to public CV release.'],
+    personalContribution: ['Requirements documentation as part of academic coursework.'],
     stack: ['Requirements Engineering', 'Documentation', 'GitHub'],
-    outcomes: ['Documented specification repository available for reference.'],
+    outcomes: ['Requirements documentation completed as coursework.'],
     limitations: ['Documentation artifact rather than a deployed software build.'],
-    links: [
-      {
-        label: 'GitHub Repository',
-        url: 'https://github.com/saif2bd/AIU-Moodle-LMS-RE',
-        note: 'Academic documentation',
-      },
-    ],
+    links: [],
+    unavailableLinkNote: 'The documents are not published yet.',
   },
   {
     id: 'A3',
@@ -523,68 +516,6 @@ export const PROJECTS: ProjectRecord[] = [
     limitations: ['This is a roadmap plan, not a finished system or measured benchmark.'],
     links: [],
     unavailableLinkNote: 'Planned project (target February 2027) — no repository or demo available yet.',
-  },
-  // Clearly Labeled Demo Projects (Prototype Testing Only)
-  {
-    id: 'DM1',
-    slug: 'demo-agentic-research-assistant',
-    title: '[Demo Project] Agentic Research Assistant',
-    shortTitle: 'Agentic Research Assistant',
-    status: 'demo',
-    statusLabel: 'Demo Project',
-    category: 'AI / Generative AI',
-    categoryLine: 'Fictional Prototype Example · Not Real Experience',
-    timeframe: 'Prototype placeholder',
-    roleLabel: 'Demo Placeholder Record',
-    teamContext: 'Fictional example for testing filter & detail-page UI only',
-    accentTone: 'amber',
-    visualKind: 'demo-agent',
-    visualCaption: 'Demo Project illustration — fictional example, not an accomplished project',
-    summary:
-      'Clearly labeled fictional placeholder demonstrating how a multi-step Generative AI workflow card and case study appear inside this portfolio interface.',
-    overview:
-      'This entry is a fictional prototype record included solely to evaluate category filtering, search, and detail-page rendering for future AI projects. It does not represent completed work, real code, or verified experience by Mohammad Saiful Islam.',
-    challenge: 'Prototype testing placeholder — verifying layout density and long-form case study hierarchy.',
-    approach: [
-      'Illustrative multi-step workflow mockup for UI testing only.',
-      'Excluded from all real accomplishment counts on the homepage and CV.',
-    ],
-    personalContribution: ['Not applicable — fictional demo placeholder.'],
-    stack: ['Prototype Placeholder', 'UI Test Record'],
-    outcomes: ['Not applicable — demo record only.'],
-    limitations: ['Fictional entry. Do not interpret as real employment, code, or research experience.'],
-    links: [],
-    unavailableLinkNote: 'No repository exists — this is a fictional Demo Project for prototype testing.',
-  },
-  {
-    id: 'DM2',
-    slug: 'demo-retail-analytics-dashboard',
-    title: '[Demo Project] Retail Analytics Dashboard',
-    shortTitle: 'Retail Analytics Dashboard',
-    status: 'demo',
-    statusLabel: 'Demo Project',
-    category: 'Data Science & Analytics',
-    categoryLine: 'Fictional Prototype Example · Not Real Experience',
-    timeframe: 'Prototype placeholder',
-    roleLabel: 'Demo Placeholder Record',
-    teamContext: 'Fictional example for testing filter & detail-page UI only',
-    accentTone: 'amber',
-    visualKind: 'demo-retail',
-    visualCaption: 'Demo Project illustration — fictional example, not an accomplished project',
-    summary:
-      'Clearly labeled fictional placeholder demonstrating how an additional Business Intelligence dashboard entry appears alongside verified portfolio projects.',
-    overview:
-      'This entry is a fictional prototype record included solely to test portfolio filtering, status labeling, and detail-view navigation. It is excluded from achievement counts, the printable CV, and documented project claims.',
-    challenge: 'Prototype testing placeholder — verifying visual contrast between verified and demo items.',
-    approach: [
-      'Illustrative cohort and basket-summary mockup rendered strictly for design review.',
-    ],
-    personalContribution: ['Not applicable — fictional demo placeholder.'],
-    stack: ['Prototype Placeholder', 'UI Test Record'],
-    outcomes: ['Not applicable — demo record only.'],
-    limitations: ['Fictional entry. Do not interpret as real employment, client work, or measured metrics.'],
-    links: [],
-    unavailableLinkNote: 'No repository exists — this is a fictional Demo Project for prototype testing.',
   },
 ];
 

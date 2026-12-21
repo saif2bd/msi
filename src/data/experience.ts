@@ -138,12 +138,12 @@ export const PROFESSIONAL_DEVELOPMENT: ProfessionalDevelopmentItem[] = [
   {
     title: 'AI / ML / LLM Training Program',
     provider: 'Phitron',
-    status: 'In progress (not claimed as completed)',
+    status: 'In progress',
   },
   {
     title: 'IBM Data Science Professional Certificate',
     provider: 'Coursera',
-    status: 'In progress (not claimed as completed)',
+    status: 'In progress',
   },
 ];
 
